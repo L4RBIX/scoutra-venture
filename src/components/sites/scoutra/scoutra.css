@@ -1,0 +1,93 @@
+/* Scoutra AI — page styles. Adapted from the Plastic Human page styles (© 2026 Bohdan Ratiiev, plastichuman.org).
+   Page-wide rules are scoped to documents that contain .sc-home so they never leak into other routes. */
+
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 500; font-display: block; src: url(/sites/scoutra/fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 500; font-display: block; src: url(/sites/scoutra/fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: block; src: url(/sites/scoutra/fonts/jetbrains-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: block; src: url(/sites/scoutra/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* the site's own pointer: a brand-blue arrow (a pointing hand over things you can press) */
+html:has(.sc-home) { cursor: url(/sites/scoutra/cursor.png) 2 2, auto; cursor: -webkit-image-set(url(/sites/scoutra/cursor.png) 1x, url(/sites/scoutra/cursor@2x.png) 2x) 2 2, auto; cursor: image-set(url(/sites/scoutra/cursor.png) 1x, url(/sites/scoutra/cursor@2x.png) 2x) 2 2, auto; }
+.sc-home a, .sc-home button, .sc-home [role="button"], .sc-home label, .sc-home summary { cursor: url(/sites/scoutra/cursor-hover.png) 7 2, pointer; cursor: -webkit-image-set(url(/sites/scoutra/cursor-hover.png) 1x, url(/sites/scoutra/cursor-hover@2x.png) 2x) 7 2, pointer; cursor: image-set(url(/sites/scoutra/cursor-hover.png) 1x, url(/sites/scoutra/cursor-hover@2x.png) 2x) 7 2, pointer; }
+
+html:has(.sc-home) { --blue: #1f3cff; --ui: var(--blue); --fx: 0px; --u: 1; }
+.sc-home * { box-sizing: border-box; }
+html:has(.sc-home), html:has(.sc-home) body { margin: 0; background: #fff; color: var(--ui); font-family: "Inter Tight", system-ui, sans-serif; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html:has(.sc-home) body { overflow-x: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#outro { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }   /* the sources stay copyable */
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+/* a hair short of the full viewport: browsers skip viewport-sized images as "backgrounds" when picking the page's main paint */
+#poster { position: fixed; left: 0; top: 0; width: calc(100vw - 2px); height: calc(100vh - 2px); max-width: none; object-fit: cover; object-position: left center; z-index: 0; }
+@media (max-aspect-ratio: 3/4) { #poster { object-position: center top; } }   /* phones: their own portrait still */
+#head {
+  position: fixed; z-index: 4; top: calc(22px * var(--u)); left: calc(28px + var(--fx)); right: calc(28px + var(--fx)); pointer-events: none;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; font: 500 calc(13px * var(--u))/1.3 "Inter Tight", sans-serif; letter-spacing: -0.01em;
+  color: transparent;   /* drawn into the WebGL UI layer (XOR), kept here for screen readers */
+}
+#head > :nth-child(2) { text-align: center; }
+#head > :last-child { text-align: right; }
+#sound-btn { position: fixed; z-index: 6; background: transparent; border: 0; color: transparent; padding: 0; font-size: 1px; }
+#sound-btn:focus-visible { outline: 1px solid var(--blue); outline-offset: 2px; }
+#dose-btns button { position: fixed; z-index: 5; background: transparent; border: 0; color: transparent; border-radius: 999px; }
+#dose-btns button { outline: none; }
+#outro { position: fixed; z-index: 5; inset: 0; overflow: hidden !important; padding: calc(var(--human-h, 50vh) + 40px * var(--u)) calc(28px + var(--fx)) 22px; color: var(--blue);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  opacity: 0; visibility: hidden; overflow: auto; font: 400 calc(14px * var(--u))/1.45 "Inter Tight", sans-serif; }
+#outro h2 { font-weight: 500; font-size: calc(48px * var(--u)); letter-spacing: -0.05em; line-height: .9; margin: 0 0 calc(28px * var(--u)); }
+#outro h3 { font: 400 calc(10px * var(--u)) "JetBrains Mono", monospace; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
+#outro .cols { display: grid; grid-template-columns: 1fr 1fr 0.62fr; gap: calc(40px * var(--u)) calc(40px * var(--u)); }
+#outro .cols > div:last-child { padding-left: calc(40px * var(--u)); }
+#outro .cols > div > :last-child { margin-bottom: 0; }
+#outro ol, #outro ul { font-size: calc(12.5px * var(--u)); }
+#outro p { font-size: calc(12.5px * var(--u)); }
+#outro ol, #outro ul { list-style: none; margin: 0 0 28px; padding: 0; }
+#outro li { padding: calc(6px * var(--u)) 0; border-top: 1px solid var(--blue); }
+#outro a { color: inherit; text-decoration: none; }
+#outro, #outro * { color: transparent !important; border-color: transparent !important; }   /* painted into the WebGL ink layer */
+#outro ::selection { background: rgba(31, 60, 255, .15); }
+#outro p { margin: 0 0 24px; max-width: 36ch; }
+#outro .credit { position: absolute; margin: 0; }   /* top right, beside "Human"; placed from JS to line up with the method column */
+#outro .acts { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+#outro button { font: 500 calc(13px * var(--u)) "Inter Tight", sans-serif; color: var(--blue); background: none; border: 1px solid var(--blue); border-radius: 999px; padding: 10px 18px; }
+#outro button:focus-visible, #outro a:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 1000px) { #outro { justify-content: flex-start; padding-left: var(--gut); padding-right: var(--gut); } #outro .cols { grid-template-columns: 1fr 1fr; } #outro .cols > div:last-child { padding-left: 0; } #outro .credit { position: static; margin-top: 24px; } }
+#pre { position: fixed; inset: 0; z-index: 20; background: #fff; }
+#pre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 700px) { #outro .cols { grid-template-columns: 1fr; gap: 24px; } #outro .acts { align-items: stretch; } #outro button { width: 100%; padding: 14px 18px; } }
+.sc-home .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 700px) {
+  #head { grid-template-columns: 1fr 1fr; left: 16px; right: 16px; font-size: 12px; }
+  #head > :nth-child(2) { display: none; }
+}
+
+/* ---------- Scoutra: skip link, text version, WebGL fallback ---------- */
+.sc-skip { position: fixed; z-index: 30; left: calc(28px + var(--fx)); bottom: 22px; font: 400 11px "JetBrains Mono", monospace; letter-spacing: .04em; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 999px; padding: 8px 14px; transform: translateY(200%); opacity: 0; }
+.sc-skip:focus-visible { transform: none; opacity: 1; outline: 1px solid var(--blue); outline-offset: 3px; transition: transform .22s cubic-bezier(.23, 1, .32, 1), opacity .16s ease-out; }
+.sc-home.is-text { -webkit-user-select: text; user-select: text; }
+.sc-home.is-text #gl, .sc-home.is-text #pre, .sc-home.is-text #outro, .sc-home.is-text #head, .sc-home.is-text #sound-btn, .sc-home.is-text #dose-btns, .sc-home.is-text #scroll, .sc-home.is-text #awwwards, .sc-home.is-text .sc-skip { display: none !important; }
+html:has(.sc-home.is-text) body { -webkit-user-select: text; user-select: text; }
+.sc-home.is-text .sr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+.sc-text { max-width: 1400px; margin: 0 auto; padding: 22px 28px 96px; color: var(--blue); font: 400 16px/1.5 "Inter Tight", system-ui, sans-serif; }
+.sc-text__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 500 13px/1.3 "Inter Tight", sans-serif; }
+.sc-text__bar button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.sc-text__bar button:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+.sc-text h1 { font-weight: 500; font-size: clamp(48px, 9vw, 132px); letter-spacing: -0.055em; line-height: .86; margin: 72px 0 24px; }
+.sc-text__lead { max-width: 44ch; font-size: 19px; font-weight: 500; margin: 0 0 72px; }
+.sc-text section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 48px; padding: 22px 0 28px; border-top: 1px solid var(--blue); }
+.sc-text section h2 { font-weight: 500; font-size: clamp(30px, 4vw, 52px); letter-spacing: -0.045em; line-height: .92; margin: 0; }
+.sc-text .sc-text__minute { display: block; font: 400 11px "JetBrains Mono", monospace; letter-spacing: .04em; margin: 0 0 14px; }
+.sc-text section p { margin: 0 0 12px; max-width: 58ch; }
+.sc-text .sc-text__fig { font: 400 11px/1.5 "JetBrains Mono", monospace; letter-spacing: .02em; }
+.sc-text .sc-text__figure { font-weight: 500; font-size: 22px; letter-spacing: -0.02em; }
+.sc-text ol, .sc-text ul { margin: 0 0 12px; padding: 0 0 0 1.4em; max-width: 58ch; }
+.sc-text__foot { padding-top: 22px; border-top: 1px solid var(--blue); font-size: 13px; }
+@media (max-width: 760px) { .sc-text { padding: 16px 16px 72px; } .sc-text section { grid-template-columns: 1fr; } .sc-text h1 { margin-top: 48px; } }
+
+/* the way into the analysis workspace: an invisible link over the header label the engine paints ("Analyze video") */
+#analyze-btn { position: fixed; z-index: 6; color: transparent; font-size: 1px; text-decoration: none; }
+#analyze-btn:focus-visible { outline: 1px solid var(--blue); outline-offset: 2px; }
+.sc-home.is-text #analyze-btn { display: none; }
+.sc-flood { position: fixed; inset: 0; z-index: 100; background: #1f3cff; pointer-events: none; animation: sc-flood 480ms cubic-bezier(.65, 0, .35, 1) forwards; }
+@keyframes sc-flood { from { clip-path: circle(0% at var(--fx, 50%) var(--fy, 50%)); } to { clip-path: circle(150% at var(--fx, 50%) var(--fy, 50%)); } }

@@ -1,0 +1,7 @@
+# the ML service runs on its own machine: never upload its environment, weights or storage to Vercel
+ml-service/
+*.pth
+*.pt
+*.onnx
+docs/design-references/
+.test-dist/

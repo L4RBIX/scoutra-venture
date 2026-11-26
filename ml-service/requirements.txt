@@ -1,0 +1,11 @@
+# Scoutra ML service — pinned to what the checkpoint was trained with (rfdetr 1.11.2) and what was tested here.
+rfdetr==1.11.2
+torch==2.15.0
+torchvision==0.29.2
+av==19.0.2
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+# tests
+pytest
+httpx2
